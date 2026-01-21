@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# Redirect all requests to files or directories that don't exist to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

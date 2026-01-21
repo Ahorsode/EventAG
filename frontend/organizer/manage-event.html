@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Event - Prestige Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="manage-event.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">PRESTIGE EVENTS</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                <li><a href="#events" class="nav-link active">Events</a></li>
+                <li><a href="#guests" class="nav-link">Guests</a></li>
+                <li><a href="#analytics" class="nav-link">Analytics</a></li>
+                <li><a href="#" onclick="handleLogout(event); return false;" class="nav-link"
+                        style="color: var(--color-danger, #ff4d4d);">Logout</a></li>
+            </ul>
+            <div id="userMenu" class="nav-actions">
+                <!-- User menu will be rendered here by auth-ui.js -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-header">
+            <a href="index.html" class="back-link">← Back to Dashboard</a>
+            <h1 id="eventTitle">Loading Event...</h1>
+            <div class="header-actions">
+                <button class="btn-secondary"
+                    onclick="window.location.href='../public/event-community.html?event_id=' + currentEventId">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    Community
+                </button>
+                <button class="btn-secondary" onclick="editEventDetails(currentEventId)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                    Edit Event
+                </button>
+                <button class="btn-danger" onclick="cancelEvent(currentEventId)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>
+                    Cancel Event
+                </button>
+            </div>
+        </div>
+
+        <!-- Event Overview & Stats -->
+        <section class="overview-section">
+            <div class="event-details-card">
+                <img id="eventImage"
+                    src="https://images.unsplash.com/photo-1519167758481-83f29da8ee31?w=600&h=400&fit=crop"
+                    alt="Event Image" class="event-image">
+                <div class="event-info">
+                    <div class="info-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span id="eventDate">--</span>
+                    </div>
+                    <div class="info-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span id="eventLocation">--</span>
+                    </div>
+                    <div class="info-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                        </svg>
+                        <span id="eventCapacity">--</span>
+                    </div>
+                    <div id="eventStatus" class="event-status pending">--</div>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-value" id="revenueStat">GH₵0</h3>
+                        <p class="stat-label">Total Revenue</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="8.5" cy="7" r="4" />
+                            <path d="M20 8v6m3-3h-6" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-value" id="guestsStat">0</h3>
+                        <p class="stat-label">Confirmed Guests</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="stat-value" id="checkInRate">0%</h3>
+                        <p class="stat-label">Check-in Rate</p>
+                    </div>
+                </div>
+                <div class="stat-card status-breakdown-card">
+                    <div class="stat-info">
+                        <h4 class="stat-label" style="margin-bottom: 1rem;">Registration Status</h4>
+                        <div class="status-list">
+                            <div class="status-item">
+                                <span class="status-dot pending"></span>Pending<span class="status-count"
+                                    id="pendingCount">0</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-dot confirmed"></span>Registered<span class="status-count"
+                                    id="registeredCount">0</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-dot active"></span>Checked-in<span class="status-count"
+                                    id="checkedInCount">0</span>
+                            </div>
+                            <div class="status-item"><span class="status-dot danger"></span>Rejected<span
+                                    class="status-count" id="rejectedCount">0</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="registrations">Registrations</button>
+            <button class="tab-btn" data-tab="tickets">Ticket Types</button>
+            <button class="tab-btn" data-tab="analytics">Analytics</button>
+            <button class="tab-btn" data-tab="settings">Settings</button>
+        </div>
+
+        <!-- Registrations Tab -->
+        <section id="registrations-tab" class="tab-content active">
+            <div class="section-header">
+                <h2 class="section-title">Guest Registrations</h2>
+                <div class="section-filters">
+                    <input type="search" id="registrationSearch" placeholder="Search guests...">
+                    <div class="filter-group" id="registrationFilters">
+                        <button class="filter-btn active" data-status="all">All</button>
+                        <button class="filter-btn" data-status="pending_confirmation">Pending</button>
+                        <button class="filter-btn" data-status="registered">Registered</button>
+                        <button class="filter-btn" data-status="checked_in">Checked-in</button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="guest_name">Guest Name</th>
+                            <th class="sortable" data-sort="guest_email">Email</th>
+                            <th class="sortable" data-sort="ticket_type">Ticket Type</th>
+                            <th class="sortable" data-sort="status">Status</th>
+                            <th class="sortable" data-sort="registered_at">Registered On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationsTableBody">
+                        <!-- Data will be loaded here -->
+                        <tr>
+                            <td colspan="6" style="text-align:center; padding: 2rem;">Loading registrations...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-container" id="paginationControls">
+                <!-- Pagination controls will be rendered here -->
+            </div>
+        </section>
+
+        <!-- Tickets Tab -->
+        <section id="tickets-tab" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Manage Ticket Types</h2>
+                <button class="btn-primary" onclick="openAddTicketModal()">Add Ticket Type</button>
+            </div>
+            <div id="ticketTypesContainer">
+                <!-- Ticket types will be loaded here -->
+                <p style="text-align:center; padding: 2rem;">Loading ticket types...</p>
+            </div>
+        </section>
+
+        <!-- Analytics Tab -->
+        <section id="analytics-tab" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Ticket Sales Over Time</h2>
+            </div>
+            <div class="chart-container">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section id="settings-tab" class="tab-content">
+            <h2 class="section-title">Event Settings</h2>
+            <p style="text-align:center; padding: 4rem; color: var(--color-text-secondary);">Event settings management
+                coming soon.</p>
+        </section>
+
+    </main>
+
+    <!-- Load shared scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../public/api.js"></script>
+    <script src="../public/auth-ui.js"></script>
+    <script src="../public/notifications.js"></script>
+    <script src="../public/script.js"></script> <!-- For Utils -->
+    <script src="manage-event.js"></script>
+    <script src="../public/footer.js"></script>
+</body>
+
+</html>

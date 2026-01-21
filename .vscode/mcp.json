@@ -1,0 +1,16 @@
+{
+    "mcpservers": {
+        "TestSprite": {
+            "command": "C:\\Windows\\System32\\cmd.exe",
+            "args": [
+                "/c",
+                "C:\\Program Files\\nodejs\\npx.cmd",
+                "-y",
+                "@testsprite/testsprite-mcp@latest"
+            ],
+            "env": {
+                "API_KEY": "sk-user-FcW_ivNFoIwX_IDR6d2q4FbyeLhFm6Ywp89C9vIO3zouTeu-0PTaja0AHbwOIHtcfPj8_wrIigS8dj-75DryxXt3Ig06J99KL5pW5N2y7VYJ5xZNylSWszLuoVBDTCzMNFM"
+            }
+        }
+    }
+}

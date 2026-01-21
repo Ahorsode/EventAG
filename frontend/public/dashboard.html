@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Prestige Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: var(--color-bg-secondary);
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            max-width: 1600px;
+            margin: 2rem auto;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        /* Sidebar */
+        .dashboard-sidebar {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            align-self: start;
+            /* Stick to top */
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-bg);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+            border: 4px solid var(--color-bg-secondary);
+        }
+
+        .profile-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .profile-email {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        .dashboard-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--color-text);
+        }
+
+        .nav-item.active {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--color-primary);
+        }
+
+        /* Main Content */
+        .dashboard-main {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+        }
+
+        .dashboard-panel {
+            display: none;
+        }
+
+        .dashboard-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .panel-header {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--color-text);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--color-text);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--color-text);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+
+            .dashboard-main {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration: none;">PRESTIGE EVENTS</a>
+            <div class="nav-actions">
+                <div id="userMenu">
+                    <!-- Populated by auth-ui.js -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">...</div>
+                <div class="profile-name" id="profileName">Loading...</div>
+                <div class="profile-email" id="profileEmail">Loading...</div>
+            </div>
+            <nav class="dashboard-nav">
+                <a href="index.html" class="nav-item">Back to Home</a>
+                <button class="nav-item active" data-panel="overviewPanel">Overview</button>
+                <button class="nav-item" data-panel="ticketsPanel">My Tickets</button>
+                <button class="nav-item" data-panel="badgesPanel">My Badges</button>
+                <button class="nav-item" data-panel="notificationsPanel">Notifications</button>
+                <button class="nav-item" data-panel="settingsPanel">Profile Settings</button>
+                <button class="nav-item" onclick="handleLogout(event)">Logout</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <section class="dashboard-main">
+            <!-- Overview Panel -->
+            <div id="overviewPanel" class="dashboard-panel active">
+                <h2 class="panel-header">Dashboard Overview</h2>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Tickets Purchased</div>
+                        <div class="stat-value" id="ticketsCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Prestige Points</div>
+                        <div class="stat-value" id="pointsCount">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Badges Earned</div>
+                        <div class="stat-value" id="badgesCount">0</div>
+                    </div>
+                </div>
+                <p style="color: var(--color-text-secondary);">Welcome to your dashboard. Here you can view your
+                    purchased tickets and manage your profile.</p>
+            </div>
+
+            <!-- My Tickets Panel -->
+            <div id="ticketsPanel" class="dashboard-panel">
+                <h2 class="panel-header">My Tickets</h2>
+                <div id="myTicketsListContainer">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+
+            <!-- My Badges Panel -->
+            <div id="badgesPanel" class="dashboard-panel">
+                <h2 class="panel-header">My Badges</h2>
+                <div id="myBadgesListContainer">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+
+            <!-- Notifications Panel -->
+            <div id="notificationsPanel" class="dashboard-panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2 class="panel-header" style="margin-bottom: 0;">Notifications</h2>
+                    <button class="btn-secondary btn-sm" onclick="markAllNotificationsAsRead()">Mark all as
+                        read</button>
+                </div>
+                <div id="notificationsListContainer">
+                    <div class="loading-spinner"></div>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div id="settingsPanel" class="dashboard-panel">
+                <h2 class="panel-header">Profile Settings</h2>
+                <form id="profileForm">
+                    <label for="username" class="form-label">Username (cannot be changed)</label>
+                    <input type="text" id="username" class="form-input" readonly
+                        style="margin-bottom: 1.5rem; background: rgba(0,0,0,0.2); cursor: not-allowed;">
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name</label>
+                        <input type="text" id="fullName" class="form-input" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="location" class="form-label">Location</label>
+                        <input type="text" id="location" class="form-input" placeholder="e.g., Accra, Ghana">
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 1rem;">Save Changes</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="guest-manager.js"></script>
+    <script src="script.js"></script> <!-- For Utils -->
+    <script src="notifications.js"></script>
+    <script src="auth-ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="footer.js"></script>
+</body>
+
+</html>
